@@ -1,0 +1,20 @@
+.geo-map { display: flex; flex-direction: column; gap: 24px; }
+
+.geo-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.geo-stat-card {
+  background: white; border-radius: var(--radius);
+  padding: 20px; display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.geo-stat-card div { display: flex; flex-direction: column; gap: 2px; }
+.geo-stat-val { font-size: 1.6rem; font-weight: 800; color: var(--gray-800); }
+.geo-stat-label { font-size: 0.8rem; color: var(--gray-500); }
+
+.geo-table-wrap { overflow-x: auto; }
+.location-cell { display: flex; align-items: center; gap: 8px; }
+.flag { font-size: 1.2rem; }
+.ip-code {
+  background: var(--gray-100); color: var(--primary);
+  padding: 2px 8px; border-radius: 4px;
+  font-size: 0.82rem; font-family: monospace;
+}

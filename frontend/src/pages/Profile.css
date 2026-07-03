@@ -1,0 +1,49 @@
+.profile { display: flex; flex-direction: column; gap: 24px; }
+
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.profile-avatar-section {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 20px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.profile-avatar {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 800; flex-shrink: 0;
+}
+.profile-avatar-section h3 { font-size: 1rem; font-weight: 700; color: var(--gray-800); }
+.profile-avatar-section p  { font-size: 0.82rem; color: var(--gray-500); }
+
+.profile-form { display: flex; flex-direction: column; gap: 14px; }
+
+.mfa-status { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.mfa-state { font-size: 0.95rem; font-weight: 600; }
+.mfa-state.enabled  { color: var(--success); }
+.mfa-state.disabled { color: var(--gray-400); }
+
+.mfa-setup { display: flex; flex-direction: column; gap: 12px; }
+.mfa-setup p { font-size: 0.85rem; color: var(--gray-600); }
+.qr-img { width: 180px; border: 2px solid var(--gray-200); border-radius: 8px; align-self: flex-start; }
+.mfa-note { font-size: 0.85rem; color: var(--success); background: #dcfce7; padding: 10px 14px; border-radius: 8px; }
+
+.info-rows { display: flex; flex-direction: column; gap: 0; }
+.info-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+  font-size: 0.88rem;
+}
+.info-row:last-child { border-bottom: none; }
+.info-row span { color: var(--gray-500); }
+.info-row strong { color: var(--gray-800); font-weight: 600; }
+
+.roles-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+.role-chip {
+  background: var(--primary-light); color: var(--primary);
+  
+  padding: 2px 8px; border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+}
+
+@media (max-width: 768px) { .profile-grid { grid-template-columns: 1fr; } }

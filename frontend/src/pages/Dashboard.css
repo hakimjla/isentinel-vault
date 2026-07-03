@@ -1,0 +1,131 @@
+.dashboard { display: flex; flex-direction: column; gap: 24px; }
+
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.page-header h2 { font-size: 1.4rem; font-weight: 700; color: var(--gray-800); }
+.page-header p  { font-size: 0.88rem; color: var(--gray-500); margin-top: 2px; }
+
+.page-loading {
+  display: flex; align-items: center; justify-content: center;
+  height: 300px; color: var(--primary); font-size: 1rem;
+}
+
+/* STAT CARDS */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid transparent;
+  transition: box-shadow 0.2s;
+}
+.stat-card:hover { box-shadow: var(--shadow); }
+.stat-blue  { border-left-color: var(--primary); }
+.stat-green { border-left-color: var(--success); }
+.stat-sky   { border-left-color: #38bdf8; }
+.stat-red   { border-left-color: var(--danger); }
+
+.stat-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.stat-blue  .stat-icon { background: var(--primary-light); color: var(--primary); }
+.stat-green .stat-icon { background: #dcfce7; color: var(--success); }
+.stat-sky   .stat-icon { background: #e0f2fe; color: #0ea5e9; }
+.stat-red   .stat-icon { background: #fee2e2; color: var(--danger); }
+
+.stat-info { display: flex; flex-direction: column; }
+.stat-value { font-size: 1.6rem; font-weight: 800; color: var(--gray-800); line-height: 1.2; }
+.stat-label { font-size: 0.8rem; color: var(--gray-500); margin-top: 2px; }
+
+/* CARDS */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.card-header {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 16px; color: var(--gray-700);
+}
+.card-header h3 { font-size: 1rem; font-weight: 600; }
+.card-header svg { color: var(--primary); }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+}
+
+/* ALERTS */
+.alert-list { display: flex; flex-direction: column; gap: 10px; }
+.alert-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+}
+.alert-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%; margin-top: 5px; flex-shrink: 0;
+}
+.alert-content { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.alert-type { font-size: 0.85rem; font-weight: 600; color: var(--gray-700); }
+.alert-msg  { font-size: 0.78rem; color: var(--gray-500); }
+.alert-badge {
+  font-size: 0.72rem; font-weight: 600; padding: 2px 8px;
+  border-radius: 20px; white-space: nowrap;
+}
+
+/* TABLE */
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-table th {
+  text-align: left; padding: 10px 14px;
+  background: var(--gray-50); color: var(--gray-600);
+  font-weight: 600; font-size: 0.8rem; border-bottom: 1px solid var(--gray-200);
+}
+.data-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--gray-100);
+  color: var(--gray-700);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--gray-50); }
+
+.action-badge {
+  background: var(--primary-light); color: var(--primary);
+  padding: 2px 8px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600;
+}
+.risk-badge {
+  padding: 2px 8px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600;
+}
+.risk-high { background: #fee2e2; color: var(--danger); }
+.risk-med  { background: #fef3c7; color: #d97706; }
+.risk-low  { background: #dcfce7; color: var(--success); }
+.time-cell { color: var(--gray-400); font-size: 0.8rem; }
+
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 32px; color: var(--gray-400);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1100px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}

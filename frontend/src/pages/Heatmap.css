@@ -1,0 +1,45 @@
+.heatmap-page { display: flex; flex-direction: column; gap: 24px; }
+
+.heatmap-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.hm-stat-card { background: white; border-radius: var(--radius); padding: 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm); }
+.hm-stat-card div { display: flex; flex-direction: column; gap: 2px; }
+.hm-stat-val { font-size: 1.6rem; font-weight: 800; color: var(--gray-800); }
+.hm-stat-label { font-size: 0.78rem; color: var(--gray-500); font-weight: 500; }
+
+.heatmap-wrap { display: flex; flex-direction: column; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+
+.heatmap-months { display: flex; align-items: flex-end; gap: 3px; margin-bottom: 4px; }
+.heatmap-month-label { width: 13px; font-size: 0.72rem; color: var(--gray-400); font-weight: 600; white-space: nowrap; overflow: visible; }
+
+.heatmap-grid-wrap { display: flex; gap: 4px; }
+.heatmap-days { display: flex; flex-direction: column; gap: 3px; margin-right: 4px; }
+.heatmap-day-label { height: 13px; font-size: 0.68rem; color: var(--gray-400); text-align: right; line-height: 13px; }
+
+.heatmap-grid { display: flex; gap: 3px; }
+.heatmap-week { display: flex; flex-direction: column; gap: 3px; }
+.heatmap-cell { width: 13px; height: 13px; border-radius: 2px; cursor: pointer; transition: transform 0.1s; }
+.heatmap-cell:hover { transform: scale(1.4); z-index: 10; position: relative; }
+
+.heatmap-legend { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+.heatmap-legend span { font-size: 0.75rem; color: var(--gray-400); }
+.legend-cell { width: 13px; height: 13px; border-radius: 2px; }
+
+.hm-tooltip {
+  position: fixed; z-index: 9999;
+  background: var(--gray-800); color: white;
+  padding: 6px 12px; border-radius: 8px;
+  font-size: 0.8rem; pointer-events: none;
+  display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.hm-tooltip strong { font-size: 0.82rem; }
+.hm-tooltip span { color: #94a3b8; font-size: 0.75rem; }
+
+.peak-card {}
+.peak-info { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.peak-date { font-size: 1rem; font-weight: 700; color: var(--gray-800); }
+.peak-count { font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+.peak-bar { flex: 1; height: 8px; background: var(--gray-100); border-radius: 4px; min-width: 100px; }
+.peak-fill { height: 100%; background: linear-gradient(90deg, #0ea5e9, #0284c7); border-radius: 4px; transition: width 0.5s ease; }
+
+@media (max-width: 768px) { .heatmap-stats { grid-template-columns: repeat(2,1fr); } }

@@ -1,0 +1,67 @@
+.monitoring { display: flex; flex-direction: column; gap: 24px; }
+
+.mini-stats {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+}
+.mini-stat {
+  background: white; border-radius: var(--radius);
+  padding: 16px; text-align: center;
+  box-shadow: var(--shadow-sm);
+  border-top: 3px solid transparent;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.mini-val  { font-size: 1.5rem; font-weight: 800; }
+.mini-label { font-size: 0.78rem; color: var(--gray-500); font-weight: 500; }
+
+.monitoring-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.alert-list { display: flex; flex-direction: column; gap: 8px; }
+.alert-row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 10px; padding: 10px 12px;
+  background: var(--gray-50); border-radius: var(--radius-sm);
+}
+.alert-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+.alert-dot  { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.alert-type { font-size: 0.85rem; font-weight: 600; color: var(--gray-700); }
+.alert-msg  { font-size: 0.78rem; color: var(--gray-500); }
+.resolve-btn {
+  background: none; border: 1.5px solid var(--success); color: var(--success);
+  padding: 3px 10px; border-radius: 6px; font-size: 0.78rem;
+  font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.resolve-btn:hover { background: var(--success); color: white; }
+
+.filter-wrap {
+  display: flex; align-items: center; gap: 6px;
+  margin-left: auto; color: var(--gray-500);
+}
+.filter-wrap select {
+  border: 1.5px solid var(--gray-200); border-radius: 6px;
+  padding: 4px 8px; font-size: 0.82rem; color: var(--gray-700);
+  outline: none; cursor: pointer;
+}
+.filter-wrap select:focus { border-color: var(--primary); }
+
+.status-badge {
+  padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+}
+.status-badge.success { background: #dcfce7; color: #16a34a; }
+.status-badge.failed  { background: #fee2e2; color: var(--danger); }
+
+.pagination {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; padding: 16px 0 4px;
+}
+.pagination button {
+  background: var(--primary-light); color: var(--primary);
+  border: none; padding: 6px 16px; border-radius: 6px;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer;
+}
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pagination span { font-size: 0.85rem; color: var(--gray-500); }
+
+@media (max-width: 900px) {
+  .mini-stats { grid-template-columns: repeat(3, 1fr); }
+  .monitoring-grid { grid-template-columns: 1fr; }
+}
