@@ -24,11 +24,11 @@ class StorageService:
         self._fernet = Fernet(key)
 
     def _ensure_bucket(self):
-        try:
-            if not self.client.bucket_exists(self.bucket):
-                self.client.make_bucket(self.bucket)
-        except S3Error:
-            pass
+    try:
+        if not self.client.bucket_exists(self.bucket):
+            self.client.make_bucket(self.bucket)
+    except Exception as e:
+        print(f"Warning: Could not connect to MinIO: {e}")
 
     def encrypt_and_upload(self, file_data: bytes, object_key: str, content_type: str):
         encrypted = self._fernet.encrypt(file_data)
